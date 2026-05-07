@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Work Samples — Muhammad Mustapha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --ink: #1a1a16;
+    --cream: #faf8f2;
+    --sage: #2d4a3e;
+    --sage-light: #e8efe9;
+    --gold: #c9a84c;
+    --gold-pale: #fdf6e3;
+    --muted: #6b6b5f;
+    --border: #ddd9ce;
+    --red-soft: #f5ebe8;
+    --red-ink: #8b2e1a;
+    --green-soft: #e8f0e9;
+    --green-ink: #1e4d2b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--cream); color: var(--ink); font-family: 'DM Sans', sans-serif; font-weight: 400; line-height: 1.6; }
+
+  /* ── HEADER ── */
+  .site-header { background: var(--sage); padding: 3rem 2rem 2.5rem; text-align: center; }
+  .site-header .eyebrow { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; }
+  .site-header h1 { font-family: 'Playfair Display', serif; font-size: 2.4rem; color: #fff; font-weight: 400; line-height: 1.2; }
+  .site-header p { margin-top: 0.75rem; color: #a8c4b0; font-size: 0.95rem; font-weight: 300; max-width: 520px; margin-left: auto; margin-right: auto; }
+
+  /* ── NAV TABS ── */
+  .tab-bar { display: flex; overflow-x: auto; gap: 0; background: #fff; border-bottom: 1.5px solid var(--border); position: sticky; top: 0; z-index: 100; }
+  .tab-btn { flex-shrink: 0; padding: 0.85rem 1.5rem; font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.5px; color: var(--muted); background: none; border: none; border-bottom: 2.5px solid transparent; cursor: pointer; transition: all 0.18s; white-space: nowrap; margin-bottom: -1.5px; }
+  .tab-btn:hover { color: var(--sage); }
+  .tab-btn.active { color: var(--sage); border-bottom-color: var(--sage); }
+
+  /* ── LAYOUT ── */
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .container { max-width: 820px; margin: 0 auto; padding: 3rem 2rem; }
+  .sample-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+  .sample-title { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--ink); margin-bottom: 0.4rem; }
+  .sample-desc { font-size: 0.9rem; color: var(--muted); margin-bottom: 2.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
+
+  /* ── NEWSLETTER SAMPLE ── */
+  .newsletter-frame { background: #fff; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .nl-topbar { background: var(--sage); padding: 0.6rem 1.5rem; display: flex; align-items: center; gap: 0.5rem; }
+  .nl-topbar span { font-size: 11px; color: #a8c4b0; font-family: 'DM Mono', monospace; }
+  .nl-header { background: var(--sage); padding: 2.5rem 2rem 2rem; text-align: center; }
+  .nl-brand { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
+  .nl-issue { font-size: 11px; color: #7aaa8e; margin-top: 4px; }
+  .nl-hl { font-family: 'Playfair Display', serif; font-size: 1.9rem; color: #fff; margin-top: 1rem; line-height: 1.25; max-width: 480px; margin-left: auto; margin-right: auto; }
+  .nl-sub { color: #a8c4b0; font-size: 0.88rem; margin-top: 0.6rem; font-weight: 300; }
+  .nl-body { padding: 2rem; }
+  .nl-intro { font-size: 0.95rem; line-height: 1.75; color: #333; margin-bottom: 1.5rem; }
+  .nl-intro strong { color: var(--sage); }
+  .nl-divider { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+  .nl-section-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; }
+  .nl-h2 { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--ink); margin-bottom: 0.6rem; }
+  .nl-p { font-size: 0.92rem; line-height: 1.75; color: #444; margin-bottom: 1rem; }
+  .nl-callout { background: var(--sage-light); border-left: 3px solid var(--sage); padding: 1rem 1.25rem; border-radius: 0 4px 4px 0; margin: 1.25rem 0; }
+  .nl-callout p { font-size: 0.9rem; color: var(--sage); line-height: 1.65; margin: 0; }
+  .nl-tips { list-style: none; margin: 1rem 0; }
+  .nl-tips li { font-size: 0.9rem; color: #444; padding: 0.4rem 0 0.4rem 1.4rem; position: relative; border-bottom: 0.5px solid var(--border); }
+  .nl-tips li:last-child { border-bottom: none; }
+  .nl-tips li::before { content: "→"; position: absolute; left: 0; color: var(--gold); font-weight: 600; }
+  .nl-cta { background: var(--gold-pale); border: 1px solid #e8d9a8; border-radius: 6px; padding: 1.5rem; text-align: center; margin: 1.5rem 0; }
+  .nl-cta p { font-size: 0.88rem; color: var(--muted); margin-bottom: 0.75rem; }
+  .nl-cta-btn { display: inline-block; background: var(--sage); color: #fff; font-size: 0.82rem; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; padding: 0.65rem 1.5rem; border-radius: 3px; text-decoration: none; }
+  .nl-footer { background: #f7f5ef; border-top: 1px solid var(--border); padding: 1.5rem 2rem; text-align: center; }
+  .nl-footer p { font-size: 0.78rem; color: var(--muted); line-height: 1.6; }
+  .nl-footer a { color: var(--sage); text-decoration: none; }
+
+  /* ── BEFORE/AFTER ── */
+  .ba-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 640px) { .ba-grid { grid-template-columns: 1fr; } }
+  .ba-card { border-radius: 6px; padding: 1.5rem; border: 1px solid; }
+  .ba-card.before { background: var(--red-soft); border-color: #e8c4bb; }
+  .ba-card.after { background: var(--green-soft); border-color: #b8d4bc; }
+  .ba-label { font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; font-weight: 500; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.5rem; }
+  .ba-card.before .ba-label { color: var(--red-ink); }
+  .ba-card.after .ba-label { color: var(--green-ink); }
+  .ba-text { font-size: 0.88rem; line-height: 1.75; }
+  .ba-card.before .ba-text { color: #5a1a0a; }
+  .ba-card.after .ba-text { color: #1a3d22; }
+  del { text-decoration: line-through; opacity: 0.55; }
+  ins { text-decoration: none; background: rgba(30,77,43,0.15); border-radius: 2px; padding: 0 2px; }
+  .ba-note { margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid; font-size: 0.78rem; font-style: italic; }
+  .ba-card.before .ba-note { border-color: #e8c4bb; color: var(--red-ink); }
+  .ba-card.after .ba-note { border-color: #b8d4bc; color: var(--green-ink); }
+  .edit-reason { background: #fff; border: 1px solid var(--border); border-radius: 5px; padding: 0.9rem 1.1rem; margin: 0.75rem 0; display: flex; gap: 0.75rem; align-items: flex-start; }
+  .edit-reason .tag { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; background: var(--sage-light); color: var(--sage); padding: 3px 8px; border-radius: 3px; white-space: nowrap; font-weight: 500; margin-top: 1px; flex-shrink: 0; }
+  .edit-reason p { font-size: 0.83rem; color: var(--muted); line-height: 1.5; }
+
+  /* ── QA CHECKLIST ── */
+  .qa-section { margin-bottom: 2rem; }
+  .qa-section-title { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--sage); padding-bottom: 0.5rem; border-bottom: 1.5px solid var(--sage-light); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.6rem; }
+  .qa-item { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.6rem 0; border-bottom: 0.5px solid var(--border); }
+  .qa-item:last-child { border-bottom: none; }
+  .qa-check { width: 18px; height: 18px; border-radius: 3px; flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center; font-size: 11px; }
+  .qa-check.pass { background: var(--green-soft); color: var(--green-ink); border: 1px solid #b8d4bc; }
+  .qa-check.fail { background: var(--red-soft); color: var(--red-ink); border: 1px solid #e8c4bb; }
+  .qa-check.warn { background: #fff8e8; color: #7a5c10; border: 1px solid #e8d9a8; }
+  .qa-text { flex: 1; }
+  .qa-text strong { font-size: 0.88rem; font-weight: 500; color: var(--ink); display: block; }
+  .qa-text span { font-size: 0.8rem; color: var(--muted); }
+  .qa-text .flag { font-size: 0.78rem; color: var(--red-ink); background: var(--red-soft); padding: 2px 7px; border-radius: 3px; margin-top: 4px; display: inline-block; }
+  .qa-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .qa-meta-pill { font-size: 0.78rem; background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 4px 12px; color: var(--muted); }
+  .qa-meta-pill strong { color: var(--ink); font-weight: 500; }
+
+  /* ── LINKEDIN REPURPOSE ── */
+  .linkedin-card { background: #fff; border: 1px solid #dce3ea; border-radius: 8px; max-width: 540px; margin: 0 auto; overflow: hidden; font-family: -apple-system, 'Segoe UI', sans-serif; }
+  .li-header { padding: 1rem 1rem 0.5rem; display: flex; align-items: center; gap: 0.6rem; }
+  .li-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--sage); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 14px; font-weight: 600; flex-shrink: 0; }
+  .li-name { font-size: 0.88rem; font-weight: 600; color: #000; }
+  .li-meta { font-size: 0.75rem; color: #666; }
+  .li-body { padding: 0 1rem 0.75rem; font-size: 0.88rem; line-height: 1.6; color: #1a1a1a; white-space: pre-wrap; }
+  .li-img { background: var(--sage-light); border-top: 1px solid #e0e7e2; padding: 1.25rem; }
+  .li-img-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--sage); margin-bottom: 0.3rem; }
+  .li-img-title { font-size: 0.95rem; font-weight: 600; color: var(--sage); }
+  .li-img-sub { font-size: 0.8rem; color: #5a7a66; margin-top: 2px; }
+  .li-actions { padding: 0.5rem 1rem; border-top: 1px solid #e8ecf0; display: flex; gap: 0.25rem; }
+  .li-action-btn { font-size: 0.78rem; color: #666; padding: 0.4rem 0.75rem; border-radius: 4px; border: none; background: none; cursor: pointer; }
+  .source-box { background: var(--gold-pale); border: 1px solid #e8d9a8; border-radius: 6px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; }
+  .source-box .source-label { font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem; }
+  .source-box p { font-size: 0.9rem; color: #6b5a1a; line-height: 1.7; }
+  .arrow-label { text-align: center; font-size: 0.82rem; color: var(--muted); margin: 1rem 0; display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
+  .arrow-label::before, .arrow-label::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+
+  /* ── MIGRATION ── */
+  .mig-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  .mig-table th { background: var(--sage); color: #fff; padding: 0.65rem 1rem; text-align: left; font-weight: 500; font-size: 0.78rem; letter-spacing: 0.5px; }
+  .mig-table td { padding: 0.65rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; color: #444; }
+  .mig-table tr:nth-child(even) td { background: #faf8f2; }
+  .status-badge { display: inline-block; font-size: 0.73rem; font-weight: 500; padding: 2px 9px; border-radius: 20px; letter-spacing: 0.3px; }
+  .status-done { background: var(--green-soft); color: var(--green-ink); }
+  .status-pending { background: #fff8e8; color: #7a5c10; }
+  .status-action { background: var(--red-soft); color: var(--red-ink); }
+  .mig-note { font-size: 0.78rem; color: var(--muted); font-style: italic; }
+  .info-box { background: #eef4f8; border-left: 3px solid #5a8aaa; border-radius: 0 5px 5px 0; padding: 0.9rem 1.1rem; margin: 1.25rem 0; }
+  .info-box p { font-size: 0.86rem; color: #2a4a5e; line-height: 1.6; }
+  .section-sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.25rem; }
+  .step-list { list-style: none; counter-reset: steps; }
+  .step-list li { counter-increment: steps; display: flex; gap: 1rem; padding: 0.9rem 0; border-bottom: 1px solid var(--border); align-items: flex-start; }
+  .step-list li:last-child { border-bottom: none; }
+  .step-num { width: 26px; height: 26px; border-radius: 50%; background: var(--sage); color: #fff; font-size: 0.78rem; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+  .step-content strong { font-size: 0.9rem; font-weight: 500; color: var(--ink); display: block; margin-bottom: 3px; }
+  .step-content p { font-size: 0.83rem; color: var(--muted); line-height: 1.55; }
+  /* ── ONBOARDING ── */
+  .ob-section { margin-bottom: 2.25rem; }
+  .ob-section-title { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--sage); padding-bottom: 0.5rem; border-bottom: 1.5px solid var(--sage-light); margin-bottom: 1rem; }
+  .ob-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 0.85rem; }
+  @media (max-width: 580px) { .ob-row { grid-template-columns: 1fr; } }
+  .ob-field { display: flex; flex-direction: column; gap: 5px; }
+  .ob-label { font-size: 0.78rem; font-weight: 500; color: var(--muted); letter-spacing: 0.4px; }
+  .ob-value { font-size: 0.9rem; color: var(--ink); background: #fff; border: 1px solid var(--border); border-radius: 5px; padding: 0.55rem 0.8rem; line-height: 1.5; }
+  .ob-value.long { min-height: 72px; align-items: flex-start; }
+  .ob-tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ob-tag { font-size: 0.78rem; background: var(--sage-light); color: var(--sage); padding: 4px 11px; border-radius: 20px; font-weight: 500; }
+  .ob-note-box { background: var(--gold-pale); border: 1px solid #e8d9a8; border-radius: 5px; padding: 0.85rem 1rem; font-size: 0.83rem; color: #6b5a1a; line-height: 1.6; margin-top: 0.5rem; }
+  .ob-flag { background: var(--red-soft); border: 1px solid #e8c4bb; border-radius: 5px; padding: 0.85rem 1rem; font-size: 0.83rem; color: var(--red-ink); line-height: 1.6; }
+  .ob-meta-strip { display: flex; gap: 0.75rem; flex-wrap: wrap; background: var(--sage); border-radius: 6px; padding: 1rem 1.25rem; margin-bottom: 2rem; }
+  .ob-meta-item { color: #a8c4b0; font-size: 0.8rem; }
+  .ob-meta-item strong { color: #fff; display: block; font-size: 0.85rem; margin-bottom: 1px; }
+
+  /* ── AUDIT ── */
+  .audit-score-ring { display: flex; align-items: center; gap: 1.5rem; background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; }
+  .ring-num { font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--sage); line-height: 1; font-weight: 600; }
+  .ring-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1.5px; }
+  .ring-sub { font-size: 0.88rem; color: var(--ink); margin-top: 4px; }
+  .audit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+  @media (max-width: 580px) { .audit-grid { grid-template-columns: 1fr; } }
+  .audit-card { background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 1rem 1.1rem; }
+  .audit-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem; }
+  .audit-cat { font-size: 0.78rem; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
+  .audit-score { font-size: 1.3rem; font-weight: 600; font-family: 'Playfair Display', serif; }
+  .score-high { color: var(--green-ink); }
+  .score-mid { color: #9a7010; }
+  .score-low { color: var(--red-ink); }
+  .audit-card p { font-size: 0.83rem; color: #555; line-height: 1.55; }
+  .audit-rec { display: flex; gap: 0.75rem; align-items: flex-start; padding: 0.85rem 0; border-bottom: 0.5px solid var(--border); }
+  .audit-rec:last-child { border-bottom: none; }
+  .priority-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+  .dot-high { background: var(--red-ink); }
+  .dot-mid { background: #c9a84c; }
+  .dot-low { background: var(--sage); }
+  .audit-rec-text strong { font-size: 0.88rem; font-weight: 500; color: var(--ink); display: block; margin-bottom: 3px; }
+  .audit-rec-text p { font-size: 0.82rem; color: var(--muted); line-height: 1.55; }
+  .audit-legend { display: flex; gap: 1rem; font-size: 0.78rem; color: var(--muted); margin-bottom: 1rem; flex-wrap: wrap; }
+  .audit-legend span { display: flex; align-items: center; gap: 5px; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <p class="eyebrow">Application Portfolio</p>
+  <h1>Muhammad Mustapha<br><span style="font-size:1.5rem; font-style:italic; font-weight:400;">Newsletter Operator Work Samples</span></h1>
+  <p style="margin-top:0.5rem;">Seven samples demonstrating newsletter creation, editing, QA, repurposing, migration, client onboarding, and newsletter auditing.</p>
+  <p style="margin-top:0.4rem; font-size:0.83rem; color:#7aaa8e; font-weight:300;">webwriter35@gmail.com &nbsp;·&nbsp; Prepared for Letter Operators</p>
+</header>
+
+<nav class="tab-bar" role="tablist">
+  <button class="tab-btn active" onclick="showTab(0)" role="tab">01 — Sample Newsletter</button>
+  <button class="tab-btn" onclick="showTab(1)" role="tab">02 — Before / After Edit</button>
+  <button class="tab-btn" onclick="showTab(2)" role="tab">03 — QA Checklist</button>
+  <button class="tab-btn" onclick="showTab(3)" role="tab">04 — LinkedIn Repurpose</button>
+  <button class="tab-btn" onclick="showTab(4)" role="tab">05 — Migration Map</button>
+  <button class="tab-btn" onclick="showTab(5)" role="tab">06 — Client Onboarding</button>
+  <button class="tab-btn" onclick="showTab(6)" role="tab">07 — Newsletter Audit</button>
+</nav>
+
+<!-- ════════════════════════════════════════
+     SAMPLE 1 — FULL NEWSLETTER
+════════════════════════════════════════ -->
+<section class="tab-panel active" id="panel-0">
+<div class="container">
+  <p class="sample-label">Work Sample 01</p>
+  <h2 class="sample-title">Full Newsletter Draft</h2>
+  <p class="sample-desc">A complete, client-ready newsletter written from a provided topic brief. Demonstrates voice consistency, structure, formatting judgment, and clean copy. Formatted as it would appear in Beehiiv.</p>
+
+  <div class="newsletter-frame">
+    <div class="nl-topbar">
+      <span>📨 Preview — Beehiiv &nbsp;·&nbsp; Issue #24 &nbsp;·&nbsp; The Operator Digest</span>
+    </div>
+    <div class="nl-header">
+      <div class="nl-brand">The Operator Digest</div>
+      <div class="nl-issue">Issue #24 &nbsp;·&nbsp; May 6, 2025</div>
+      <h2 class="nl-hl">The Quiet Shift Happening Inside Every Serious Newsletter Business</h2>
+      <p class="nl-sub">Why the smartest operators are building infrastructure, not just content.</p>
+    </div>
+    <div class="nl-body">
+      <p class="nl-intro">
+        Happy Tuesday — <strong>if you've been watching the newsletter space closely</strong>, you've probably noticed that the most durable operations don't look like content businesses anymore. They look like small media companies with surprisingly tight back-end systems.
+      </p>
+      <p class="nl-intro">
+        This week, we're looking at the operational layer that separates newsletters that plateau at 10k subscribers from those that scale past 100k without chaos — and what you can start building right now.
+      </p>
+
+      <hr class="nl-divider"/>
+
+      <div class="nl-section-label">This Week's Focus</div>
+      <h3 class="nl-h2">Infrastructure Over Inspiration</h3>
+      <p class="nl-p">Most newsletter advice focuses on content: write better, find your voice, get more subscribers. That advice isn't wrong — but it stops too early. Once you're publishing consistently, the variable that starts to matter most is operational reliability.</p>
+      <p class="nl-p">We've watched high-quality newsletters stall out — not because the writing got worse, but because the systems couldn't hold the weight of growth. Missed sends. Broken links. Formatting that collapsed on mobile. Sponsors who didn't get their placement confirmed in time.</p>
+
+      <div class="nl-callout">
+        <p>The newsletters that scale aren't necessarily the ones with the best prose. They're the ones where the operator behind the scenes never lets a crack show — even when the writer is traveling, sick, or overwhelmed.</p>
+      </div>
+
+      <h3 class="nl-h2">Three Systems Worth Building Now</h3>
+      <ul class="nl-tips">
+        <li><strong>A repeatable issue template.</strong> Not a loose idea of what you usually do — a locked structure with sections, word count targets, and sign-off criteria. Your readers should be able to predict the shape of each issue before they open it.</li>
+        <li><strong>A pre-send QA protocol.</strong> At minimum: subject line, preview text, all links, mobile rendering, subscriber segment, and send time. Most errors are caught here — if you have a checklist.</li>
+        <li><strong>A content handoff system.</strong> Wherever your drafts live — Google Doc, Notion, voice memo — there should be a clear path from rough idea to formatted, reviewed, scheduled issue. Ambiguity here is where time disappears.</li>
+      </ul>
+
+      <hr class="nl-divider"/>
+
+      <div class="nl-section-label">Worth Your Time</div>
+      <h3 class="nl-h2">Quick Reads This Week</h3>
+      <p class="nl-p">A few things from across the space that stood out:</p>
+      <ul class="nl-tips">
+        <li>Beehiiv's new automation builder is quietly powerful for onboarding sequences — worth a closer look if you're not using it.</li>
+        <li>Kit (formerly ConvertKit) updated their broadcast analytics. The cohort view is genuinely useful for spotting drop-off patterns.</li>
+        <li>A sharp breakdown of how <em>The Hustle</em> built its editorial calendar process before the acquisition — still one of the most practical operational retrospectives out there.</li>
+      </ul>
+
+      <div class="nl-cta">
+        <p>Want the pre-send QA checklist we use across client newsletters? It's 18 checks and takes under four minutes to run.</p>
+        <a href="#" class="nl-cta-btn">Download the Checklist →</a>
+      </div>
+
+      <hr class="nl-divider"/>
+      <p class="nl-intro" style="font-size:0.88rem; color: var(--muted);">
+        Until next week — stay sharp, stay reliable.<br/>
+        <strong style="color: var(--ink);">— The Operator Digest Team</strong>
+      </p>
+    </div>
+    <div class="nl-footer">
+      <p>You're receiving this because you signed up at <a href="#">operatordigest.com</a>.<br/>
+      <a href="#">Unsubscribe</a> &nbsp;·&nbsp; <a href="#">Manage preferences</a> &nbsp;·&nbsp; 123 Publishing Lane, New York, NY 10001</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ════════════════════════════════════════
+     SAMPLE 2 — BEFORE / AFTER EDIT
+════════════════════════════════════════ -->
+<section class="tab-panel" id="panel-1">
+<div class="container">
+  <p class="sample-label">Work Sample 02</p>
+  <h2 class="sample-title">Before / After Edit</h2>
+  <p class="sample-desc">A rough draft submitted by a client, edited for clarity, tone, tightness, and flow. Each edit is annotated with a brief rationale.</p>
+
+  <div class="ba-grid" style="margin-bottom:2rem;">
+    <div class="ba-card before">
+      <p class="ba-label">✕ &nbsp; Before (client draft)</p>
+      <p class="ba-text">
+        Hey everyone! So this week has been a really busy week for us here at the company and we have been working super hard on some really exciting new things that we are going to be sharing with you guys pretty soon. We can't say too much right now but trust us it's going to be big!! Stay tuned for more info coming your way in the not too distant future.
+      </p>
+      <p class="ba-note">Word count: 74 &nbsp;·&nbsp; Sentences: 4</p>
+    </div>
+    <div class="ba-card after">
+      <p class="ba-label">✓ &nbsp; After (edited)</p>
+      <p class="ba-text">
+        Something worth watching is coming together on our end. We can't share details yet — but it's the kind of update that changes how we operate, and we'll have a full look for you in the next two weeks.
+      </p>
+      <p class="ba-note">Word count: 41 &nbsp;·&nbsp; Sentences: 2 &nbsp;·&nbsp; 45% tighter</p>
+    </div>
+  </div>
+
+  <div style="margin-bottom:1.5rem;">
+    <p style="font-family:'Playfair Display',serif; font-size:1rem; color:var(--ink); margin-bottom:1rem;">Edit Rationale</p>
+
+    <div class="edit-reason">
+      <span class="tag">Filler</span>
+      <p>Removed "Hey everyone!", "So", "really", "super", "pretty", "you guys", and "not too distant future" — none of these add meaning. Casual openers and filler adverbs erode credibility in professional newsletters.</p>
+    </div>
+    <div class="edit-reason">
+      <span class="tag">Redundancy</span>
+      <p>"This week has been a really busy week" restates itself. Cut to the substance: something is coming. The reader doesn't need the backstory of your workload.</p>
+    </div>
+    <div class="edit-reason">
+      <span class="tag">Tone</span>
+      <p>Double exclamation marks ("big!!") read as hype, not confidence. The edited version is more assured — it trusts the news to land without amplification.</p>
+    </div>
+    <div class="edit-reason">
+      <span class="tag">Specificity</span>
+      <p>"Not too distant future" is vague. "Next two weeks" gives readers a concrete expectation and increases accountability. Specific language builds trust.</p>
+    </div>
+    <div class="edit-reason">
+      <span class="tag">Structure</span>
+      <p>Collapsed four meandering sentences into two clean ones. Each sentence now does one job: (1) acknowledge something is happening, (2) set expectations for what's next.</p>
+    </div>
+  </div>
+
+  <hr style="border:none; border-top:1px solid var(--border); margin:2.5rem 0;"/>
+
+  <p style="font-family:'Playfair Display',serif; font-size:1rem; color:var(--ink); margin-bottom:1.25rem;">Second Example — Subject Line Edit</p>
+
+  <div class="ba-grid">
+    <div class="ba-card before">
+      <p class="ba-label">✕ &nbsp; Before</p>
+      <p class="ba-text"><strong>Subject:</strong> Our Monthly Newsletter for May 2025 — Updates and Things to Know About What's Been Happening</p>
+      <p class="ba-text" style="margin-top:0.75rem;"><strong>Preview text:</strong> Here's what we've got for you this month including some updates about our company and some useful tips!</p>
+      <p class="ba-note">Subject: 17 words. Generic, no hook, no reason to open.</p>
+    </div>
+    <div class="ba-card after">
+      <p class="ba-label">✓ &nbsp; After</p>
+      <p class="ba-text"><strong>Subject:</strong> The system we added in April cut our send errors by half</p>
+      <p class="ba-text" style="margin-top:0.75rem;"><strong>Preview text:</strong> Plus: the QA protocol we now run before every issue.</p>
+      <p class="ba-note">Subject: 12 words. Specific result, natural curiosity hook, matches preview.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ════════════════════════════════════════
+     SAMPLE 3 — QA CHECKLIST
+════════════════════════════════════════ -->
+<section class="tab-panel" id="panel-2">
+<div class="container">
+  <p class="sample-label">Work Sample 03</p>
+  <h2 class="sample-title">Pre-Send QA Checklist</h2>
+  <p class="sample-desc">A completed QA review for a sample client issue before scheduling. Simulates the exact checklist and annotation style used in production.</p>
+
+  <div class="qa-meta">
+    <div class="qa-meta-pill"><strong>Client:</strong> The Growth Letter</div>
+    <div class="qa-meta-pill"><strong>Issue:</strong> #47</div>
+    <div class="qa-meta-pill"><strong>Scheduled:</strong> Tue, May 7 @ 8:00 AM ET</div>
+    <div class="qa-meta-pill"><strong>Reviewer:</strong> Newsletter Operator</div>
+    <div class="qa-meta-pill"><strong>Status:</strong> ⚠️ 1 item needs fix before send</div>
+  </div>
+
+  <div class="qa-section">
+    <div class="qa-section-title">📋 Content & Copy</div>
+    <div class="qa-item">
+      <div class="qa-check pass">✓</div>
+      <div class="qa-text"><strong>Subject line is under 50 characters</strong><span>Current: "3 things every operator gets wrong" — 38 chars</span></div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-check pass">✓</div>
+      <div class="qa-text"><strong>Preview text is set and not a duplicate of the subject line</strong><span>"The third one catches almost everyone — plus this week's roundup."</span></div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-check pass">✓</div>
+      <div class="qa-text"><strong>Intro is personalized and matches the current date / season</strong><span>Opening references "this past week" — confirmed relevant.</span></div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-check pass">✓</div>
+      <div class="qa-text"><strong>No placeholder text remaining</strong><span>Full scan complete — no [BRACKETS], TKs, or unfilled fields.</span></div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-check pass">✓</div>
+      <div class="qa-text"><strong>Issue number and date are correct in the header</strong><span>Issue #47 / May 7, 2025 — confirmed.</span></div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-check warn">!</div>
+      <div class="qa-text">
+        <strong>Sponsor copy matches the agreed brief</strong>
+        <span>Sponsor copy present. CTA reads "Start your free trial" — brief specified "Get 30 days free." Minor but needs confirmation before send.</span>
+        <span class="flag">⚠ Flagged for client confirmation — do not send without sign-off</span>
+      </div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-check pass">✓</div>
+      <div class="qa-text"><strong>Sign-off and closing are in client's established voice</strong><span>Matches tone from previous 6 issues reviewed.</span></div>
+    </div>
+  </div>
+
+  <div class="qa-section">
+    <div class="qa-section-title">🔗 Links & Technical</div>
+    <div class="qa-item">
+      <div class="qa-check pass">✓</div>
+      <div class="qa-text"><strong>All links tested and resolve correctly</strong><span>7 links checked. All load without redirect errors.</span></div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-check pass">✓</div>
+      <div class="qa-text"><strong>Sponsor/affiliate links have correct UTM parameters</strong><span>utm_source=email &amp; utm_campaign=growth-letter-047 confirmed on all 3 sponsor links.</span></div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-check pass">✓</div>
+      <div class="qa-text"><strong>Unsubscribe link is present and functional</strong><span>Beehiiv default footer — auto-populated and verified.</span></div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-check pass">✓</div>
+      <div class="qa-text"><strong>Images have alt text</strong><span>2 images present — both have descriptive alt attributes.</span></div>
+    </div>
+  </div>
+
+  <div class="qa-section">
+    <div class="qa-section-title">📱 Rendering & Formatting</div>
+    <div class="qa-item">
+      <div class="qa-check pass">✓</div>
+      <div class="qa-text"><strong>Desktop preview reviewed in Beehiiv</strong><span>Layout clean, no broken elements, proper column spacing.</span></div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-check pass">✓</div>
+      <div class="qa-text"><strong>Mobile preview reviewed in Beehiiv</strong><span>All sections stack correctly. CTA button full-width on mobile.</span></div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-check pass">✓</div>
+      <div class="qa-text"><strong>No rogue formatting (extra spaces, inconsistent font sizes)</strong><span>Checked paragraph-by-paragraph. H2/body hierarchy consistent throughout.</span></div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-check pass">✓</div>
+      <div class="qa-text"><strong>Send-to segment is correct</strong><span>Set to: All Active Subscribers. Confirmed — not a test segment.</span></div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-check pass">✓</div>
+      <div class="qa-text"><strong>Schedule time is correct (timezone confirmed)</strong><span>8:00 AM ET — matches client's standard cadence.</span></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ════════════════════════════════════════
+     SAMPLE 4 — LINKEDIN REPURPOSE
+════════════════════════════════════════ -->
+<section class="tab-panel" id="panel-3">
+<div class="container">
+  <p class="sample-label">Work Sample 04</p>
+  <h2 class="sample-title">LinkedIn Repurpose</h2>
+  <p class="sample-desc">Taking a newsletter section and adapting it into a LinkedIn post. Shows ability to shift format, platform, and voice while keeping the core insight intact.</p>
+
+  <div class="source-box">
+    <p class="source-label">Source — Newsletter excerpt (Issue #24)</p>
+    <p>Most newsletter advice focuses on content: write better, find your voice, get more subscribers. That advice isn't wrong — but it stops too early. Once you're publishing consistently, the variable that starts to matter most is operational reliability. We've watched high-quality newsletters stall out — not because the writing got worse, but because the systems couldn't hold the weight of growth.</p>
+  </div>
+
+  <div class="arrow-label">Repurposed for LinkedIn</div>
+
+  <div class="linkedin-card">
+    <div class="li-header">
+      <div class="li-avatar">JR</div>
+      <div>
+        <p class="li-name">Jamie Rowe</p>
+        <p class="li-meta">Newsletter Operator &amp; Founder · The Operator Digest · 2nd</p>
+        <p class="li-meta">2h &nbsp;· &nbsp;🌐</p>
+      </div>
+    </div>
+    <div class="li-body">Most newsletter advice ends too early.
+
+Write better. Find your voice. Grow your list.
+
+All true — but once you're publishing consistently, those aren't the things that determine whether you scale or plateau.
+
+The real variable?
+
+Operational reliability.
+
+The newsletters that break through 50k, 100k subscribers aren't always the best-written ones. They're the ones where nothing ever cracks.
+
+The send goes out on time. Every time.
+The links work.
+The sponsor placement is confirmed.
+The formatting holds on mobile.
+
+We've watched excellent newsletters stall — not because the writing got worse, but because the systems couldn't carry the weight of growth.
+
+Infrastructure sounds boring. It's actually the edge.
+
+What does your current QA process look like before each send? 👇</div>
+    <div class="li-img">
+      <p class="li-img-label">The Operator Digest</p>
+      <p class="li-img-title">Infrastructure Over Inspiration</p>
+      <p class="li-img-sub">Issue #24 — operatordigest.com</p>
+    </div>
+    <div class="li-actions">
+      <button class="li-action-btn">👍 Like</button>
+      <button class="li-action-btn">💬 Comment</button>
+      <button class="li-action-btn">↗ Repost</button>
+      <button class="li-action-btn">✉ Send</button>
+    </div>
+  </div>
+
+  <div style="margin-top:2rem;">
+    <p style="font-family:'Playfair Display',serif; font-size:1rem; color:var(--ink); margin-bottom:1rem;">Repurposing Notes</p>
+    <div class="edit-reason"><span class="tag">Hook</span><p>Newsletter opener led with "most advice." LinkedIn needs a standalone hook in the first two lines — rewrote as "Most newsletter advice ends too early" to stop the scroll before the "see more" cut.</p></div>
+    <div class="edit-reason"><span class="tag">Format</span><p>Broke up dense prose into short punchy lines for LinkedIn's visual rhythm. The short-line format performs significantly better on the feed than paragraphs.</p></div>
+    <div class="edit-reason"><span class="tag">Engagement</span><p>Added a closing question to drive comments — LinkedIn's algorithm rewards posts with early engagement. Newsletter doesn't need this; LinkedIn does.</p></div>
+    <div class="edit-reason"><span class="tag">Link card</span><p>Newsletter link is attached as a card, not in the post body — LinkedIn suppresses reach on posts where external links appear in the main text.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- ════════════════════════════════════════
+     SAMPLE 5 — MIGRATION MAP
+════════════════════════════════════════ -->
+<section class="tab-panel" id="panel-4">
+<div class="container">
+  <p class="sample-label">Work Sample 05</p>
+  <h2 class="sample-title">Platform Migration Map</h2>
+  <p class="sample-desc">A structured migration audit and task map for moving a client newsletter from Mailchimp to Beehiiv. Shows ability to plan, document, and execute multi-step operational work.</p>
+
+  <div class="info-box">
+    <p><strong>Scenario:</strong> Client "The Clarity Brief" (11,400 subscribers, 3-year archive, 2 active sponsors) is migrating from Mailchimp to Beehiiv. This map tracks what has been audited, what's been completed, and what requires client action.</p>
+  </div>
+
+  <p style="font-family:'Playfair Display',serif; font-size:1.05rem; color:var(--ink); margin-bottom:0.5rem;">Migration Task Tracker</p>
+  <p class="section-sub">Last updated: May 6, 2025 &nbsp;·&nbsp; Operator: [Applicant]</p>
+
+  <div style="overflow-x:auto;">
+    <table class="mig-table">
+      <thead>
+        <tr>
+          <th>Task</th>
+          <th>Category</th>
+          <th>Status</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Export subscriber list from Mailchimp (CSV)</td>
+          <td>Subscribers</td>
+          <td><span class="status-badge status-done">✓ Done</span></td>
+          <td>11,412 records. Clean export — no duplicate emails detected.</td>
+        </tr>
+        <tr>
+          <td>Segment active vs. cold subscribers (&gt;6 months no open)</td>
+          <td>Subscribers</td>
+          <td><span class="status-badge status-done">✓ Done</span></td>
+          <td>9,870 active / 1,542 cold. Cold segment flagged for re-engagement sequence or suppression.</td>
+        </tr>
+        <tr>
+          <td>Import verified list into Beehiiv</td>
+          <td>Subscribers</td>
+          <td><span class="status-badge status-done">✓ Done</span></td>
+          <td>Active segment imported. Cold held pending client decision.</td>
+        </tr>
+        <tr>
+          <td>Recreate newsletter template in Beehiiv</td>
+          <td>Design</td>
+          <td><span class="status-badge status-done">✓ Done</span></td>
+          <td>Header, section blocks, footer, CTA button — all matched to existing brand. Font: DM Serif. Brand color: #2D4A3E.</td>
+        </tr>
+        <tr>
+          <td>Upload brand assets (logo, social icons)</td>
+          <td>Design</td>
+          <td><span class="status-badge status-done">✓ Done</span></td>
+          <td>Logo uploaded in 2x PNG. Footer icons linked to client's live profiles.</td>
+        </tr>
+        <tr>
+          <td>Migrate last 12 issues to Beehiiv archive</td>
+          <td>Archive</td>
+          <td><span class="status-badge status-pending">⟳ In Progress</span></td>
+          <td>8 of 12 issues migrated and formatted. Issues #39–42 in queue. ETA: May 8.</td>
+        </tr>
+        <tr>
+          <td>Migrate full back-catalog (issues #1–34)</td>
+          <td>Archive</td>
+          <td><span class="status-badge status-pending">⟳ In Progress</span></td>
+          <td>Batch formatted using Beehiiv import template. Spot-checking formatting on each before publishing to archive.</td>
+        </tr>
+        <tr>
+          <td>Set up welcome email automation</td>
+          <td>Automations</td>
+          <td><span class="status-badge status-done">✓ Done</span></td>
+          <td>Welcome email live. Matches previous Mailchimp version — tested via 3 seed email addresses.</td>
+        </tr>
+        <tr>
+          <td>Configure domain authentication (DKIM/SPF)</td>
+          <td>Deliverability</td>
+          <td><span class="status-badge status-action">⚠ Client Action</span></td>
+          <td class="mig-note">DNS records provided to client on May 3. Awaiting confirmation from their domain host. Blocking final test send.</td>
+        </tr>
+        <tr>
+          <td>Run test send to seed accounts (Gmail, Outlook, Apple)</td>
+          <td>QA</td>
+          <td><span class="status-badge status-pending">⟳ Pending</span></td>
+          <td class="mig-note">Blocked by DNS task above. Ready to execute same day as DNS confirms.</td>
+        </tr>
+        <tr>
+          <td>Update sponsor tracking links for new platform</td>
+          <td>Sponsorships</td>
+          <td><span class="status-badge status-done">✓ Done</span></td>
+          <td>Both active sponsors updated with new UTM parameters. Confirmed click-through is tracking in client's analytics dashboard.</td>
+        </tr>
+        <tr>
+          <td>Notify subscribers of platform change (optional)</td>
+          <td>Comms</td>
+          <td><span class="status-badge status-action">⚠ Client Decision</span></td>
+          <td class="mig-note">Draft "platform update" issue prepared and ready for review. Client to decide whether to send or migrate silently.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="margin-top:2.5rem;">
+    <p style="font-family:'Playfair Display',serif; font-size:1.05rem; color:var(--ink); margin-bottom:0.5rem;">Go-Live Sequence</p>
+    <p class="section-sub">Once DNS confirms, the following steps run in order — no client action needed after that point.</p>
+    <ol class="step-list">
+      <li>
+        <div class="step-num">1</div>
+        <div class="step-content"><strong>Run deliverability test send</strong><p>Send to 5 seed accounts across Gmail, Outlook, Apple Mail, and Proton. Check inbox placement, formatting, and link behavior on each client.</p></div>
+      </li>
+      <li>
+        <div class="step-num">2</div>
+        <div class="step-content"><strong>Run full QA checklist against test send</strong><p>Use standard 18-point QA protocol. Flag any rendering issues before proceeding.</p></div>
+      </li>
+      <li>
+        <div class="step-num">3</div>
+        <div class="step-content"><strong>Schedule first live Beehiiv send</strong><p>Next issue (#48) to go out May 13. Schedule at 8:00 AM ET to match established cadence. Disable Mailchimp automation same day.</p></div>
+      </li>
+      <li>
+        <div class="step-num">4</div>
+        <div class="step-content"><strong>Monitor first 24-hour metrics</strong><p>Track open rate, click rate, and unsubscribe rate vs. prior 4-issue average. Flag any anomalies to client by EOD May 13.</p></div>
+      </li>
+      <li>
+        <div class="step-num">5</div>
+        <div class="step-content"><strong>Archive Mailchimp account</strong><p>Export full Mailchimp data as backup. Downgrade or cancel plan after 30-day safety window. Confirm with client before cancellation.</p></div>
+      </li>
+    </ol>
+  </div>
+</div>
+</section>
+
+<!-- ════════════════════════════════════════
+     SAMPLE 6 — CLIENT ONBOARDING DOC
+════════════════════════════════════════ -->
+<section class="tab-panel" id="panel-5">
+<div class="container">
+  <p class="sample-label">Work Sample 06</p>
+  <h2 class="sample-title">Client Onboarding Document</h2>
+  <p class="sample-desc">A completed intake form and onboarding summary prepared after a new client discovery call. Shows ability to gather the right information, document it clearly, and flag anything that needs resolution before production starts.</p>
+
+  <div class="ob-meta-strip">
+    <div class="ob-meta-item"><strong>Client</strong>The Focused Founder</div>
+    <div class="ob-meta-item"><strong>Onboarding Date</strong>May 6, 2025</div>
+    <div class="ob-meta-item"><strong>Operator</strong>Muhammad Mustapha</div>
+    <div class="ob-meta-item"><strong>Platform</strong>Beehiiv</div>
+    <div class="ob-meta-item"><strong>Status</strong>✓ Ready for production</div>
+  </div>
+
+  <div class="ob-section">
+    <p class="ob-section-title">1. Publication Overview</p>
+    <div class="ob-row">
+      <div class="ob-field"><span class="ob-label">Newsletter Name</span><span class="ob-value">The Focused Founder</span></div>
+      <div class="ob-field"><span class="ob-label">Current Platform</span><span class="ob-value">Substack (migrating to Beehiiv)</span></div>
+    </div>
+    <div class="ob-row">
+      <div class="ob-field"><span class="ob-label">Subscriber Count</span><span class="ob-value">~4,200 active subscribers</span></div>
+      <div class="ob-field"><span class="ob-label">Send Cadence</span><span class="ob-value">Every Wednesday, 7:00 AM ET</span></div>
+    </div>
+    <div class="ob-row">
+      <div class="ob-field"><span class="ob-label">Avg. Open Rate (last 90 days)</span><span class="ob-value">41% — above industry avg. Client wants to protect this during migration.</span></div>
+      <div class="ob-field"><span class="ob-label">Typical Issue Length</span><span class="ob-value">600–900 words. One main piece + 2–3 quick links.</span></div>
+    </div>
+  </div>
+
+  <div class="ob-section">
+    <p class="ob-section-title">2. Voice & Tone</p>
+    <div class="ob-field" style="margin-bottom:0.85rem;">
+      <span class="ob-label">How client describes their voice</span>
+      <span class="ob-value long">"Direct but warm. I write like I'm talking to a smart friend who runs a business. No jargon, no hype. I want people to feel like they learned something real and can act on it this week."</span>
+    </div>
+    <div class="ob-row">
+      <div class="ob-field"><span class="ob-label">Salutation style</span><span class="ob-value">"Hey [First Name]," — never "Dear" or "Hi there"</span></div>
+      <div class="ob-field"><span class="ob-label">Sign-off</span><span class="ob-value">"Until next week, — Daniel" (always first name only)</span></div>
+    </div>
+    <div class="ob-field" style="margin-bottom:0.85rem;">
+      <span class="ob-label">Topics in scope</span>
+      <div class="ob-tag-row" style="margin-top:6px;">
+        <span class="ob-tag">Focus & productivity</span>
+        <span class="ob-tag">Founder decision-making</span>
+        <span class="ob-tag">AI tools for operators</span>
+        <span class="ob-tag">Team management</span>
+        <span class="ob-tag">Book recommendations</span>
+      </div>
+    </div>
+    <div class="ob-field">
+      <span class="ob-label">Hard no's</span>
+      <div class="ob-tag-row" style="margin-top:6px;">
+        <span class="ob-tag" style="background:var(--red-soft); color:var(--red-ink);">Politics</span>
+        <span class="ob-tag" style="background:var(--red-soft); color:var(--red-ink);">Crypto / NFT content</span>
+        <span class="ob-tag" style="background:var(--red-soft); color:var(--red-ink);">Hustle-culture framing</span>
+        <span class="ob-tag" style="background:var(--red-soft); color:var(--red-ink);">Revenue bragging</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="ob-section">
+    <p class="ob-section-title">3. Production Workflow</p>
+    <div class="ob-row">
+      <div class="ob-field"><span class="ob-label">Draft source</span><span class="ob-value">Google Docs. Client shares link with "Commenter" access by Sunday midnight.</span></div>
+      <div class="ob-field"><span class="ob-label">Editing scope</span><span class="ob-value">Light copy edit only — do not rewrite. Flag issues via Doc comments, do not change without approval.</span></div>
+    </div>
+    <div class="ob-row">
+      <div class="ob-field"><span class="ob-label">Formatting deadline</span><span class="ob-value">Formatted in Beehiiv by Monday 5:00 PM ET. Client reviews Tuesday morning.</span></div>
+      <div class="ob-field"><span class="ob-label">Final approval method</span><span class="ob-value">Client sends a Slack message: "Good to go." No approval = do not schedule.</span></div>
+    </div>
+    <div class="ob-note-box">
+      <strong>Operator note:</strong> Client mentioned they sometimes send the draft late (Monday morning instead of Sunday). If draft is not received by Sunday 11:59 PM, send a one-line Slack nudge Monday at 8:00 AM: <em>"Hey — just checking if the draft is coming today?"</em> — client confirmed this is welcome.
+    </div>
+  </div>
+
+  <div class="ob-section">
+    <p class="ob-section-title">4. Sponsorships & Monetization</p>
+    <div class="ob-row">
+      <div class="ob-field"><span class="ob-label">Current sponsors</span><span class="ob-value">1 active (Notion) — 4-week rolling deal. New sponsors booked directly by client.</span></div>
+      <div class="ob-field"><span class="ob-label">Sponsor placement</span><span class="ob-value">Mid-newsletter, after the main section. Fixed position — never moved without client sign-off.</span></div>
+    </div>
+    <div class="ob-row">
+      <div class="ob-field"><span class="ob-label">Sponsor copy source</span><span class="ob-value">Client provides final sponsor copy in the Google Doc. Never write or modify sponsor copy independently.</span></div>
+      <div class="ob-field"><span class="ob-label">UTM tracking</span><span class="ob-value">Client manages UTM links. Operator confirms link is present and working in QA — does not generate.</span></div>
+    </div>
+  </div>
+
+  <div class="ob-section">
+    <p class="ob-section-title">5. Open Items — Needs Resolution</p>
+    <div class="ob-flag" style="margin-bottom:0.75rem;">
+      <strong>🔴 DNS / Domain Auth:</strong> DKIM records have not been added to client's domain (Cloudflare). Instructions sent May 5. Must be completed before first Beehiiv send. ETA unknown — follow up by May 9 if no update.
+    </div>
+    <div class="ob-flag" style="margin-bottom:0.75rem; background:#fff8e8; border-color:#e8d9a8; color:#7a5c10;">
+      <strong>🟡 Cold subscriber decision:</strong> 612 subscribers have not opened in 6+ months. Client asked to decide: suppress, send re-engagement sequence, or import as-is. Awaiting response.
+    </div>
+    <div class="ob-flag" style="background:var(--green-soft); border-color:#b8d4bc; color:var(--green-ink);">
+      <strong>🟢 Template:</strong> Beehiiv template built and approved by client on May 4. No further changes needed before go-live.
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ════════════════════════════════════════
+     SAMPLE 7 — NEWSLETTER AUDIT REPORT
+════════════════════════════════════════ -->
+<section class="tab-panel" id="panel-6">
+<div class="container">
+  <p class="sample-label">Work Sample 07</p>
+  <h2 class="sample-title">Newsletter Audit Report</h2>
+  <p class="sample-desc">A structured audit of an existing client newsletter — "The Strategy Stack" — reviewing 8 issues across 5 categories. Includes a score, detailed findings, and prioritized recommendations. Demonstrates analytical judgment and ability to drive newsletter improvement.</p>
+
+  <div class="audit-score-ring">
+    <div>
+      <div class="ring-num">61</div>
+      <div class="ring-label">/ 100 &nbsp;·&nbsp; Overall Score</div>
+    </div>
+    <div style="border-left:1px solid var(--border); padding-left:1.5rem; flex:1;">
+      <div class="ring-sub"><strong>The Strategy Stack</strong> — Issues #11 through #18 reviewed</div>
+      <p style="font-size:0.83rem; color:var(--muted); margin-top:4px;">Audit conducted by Muhammad Mustapha &nbsp;·&nbsp; May 6, 2025</p>
+      <p style="font-size:0.82rem; color:var(--muted); margin-top:6px;">Verdict: The core content is strong — the gaps are almost entirely operational and structural. Fixable within 2–3 issues with the recommendations below.</p>
+    </div>
+  </div>
+
+  <div class="audit-grid">
+    <div class="audit-card">
+      <div class="audit-card-top">
+        <span class="audit-cat">Content Quality</span>
+        <span class="audit-score score-high">82/100</span>
+      </div>
+      <p>Writing is clear, insightful, and well-paced. The author's POV comes through consistently. Ideas are specific and actionable — not generic. This is the newsletter's greatest strength. Minor issue: issues #14 and #16 ran too long (1,400+ words) without added value.</p>
+    </div>
+    <div class="audit-card">
+      <div class="audit-card-top">
+        <span class="audit-cat">Subject Lines</span>
+        <span class="audit-score score-mid">58/100</span>
+      </div>
+      <p>Half the subject lines are vague ("This week's strategy roundup," "A few things worth knowing"). None use curiosity gaps or specificity. The content deserves better entry points. Estimated open rate lift from subject line improvement alone: 4–8 percentage points.</p>
+    </div>
+    <div class="audit-card">
+      <div class="audit-card-top">
+        <span class="audit-cat">Formatting & Structure</span>
+        <span class="audit-score score-mid">55/100</span>
+      </div>
+      <p>No consistent section structure across issues — reader has to re-orient each time. Some issues have subheadings, some don't. Issue #17 had three different font sizes with no hierarchy logic. Mobile rendering broke in issues #13 and #15 (image overflow).</p>
+    </div>
+    <div class="audit-card">
+      <div class="audit-card-top">
+        <span class="audit-cat">CTA & Conversion</span>
+        <span class="audit-score score-low">40/100</span>
+      </div>
+      <p>5 of 8 issues had no CTA at all. The other 3 had a CTA buried in the footer. There is no consistent referral prompt, no reader reply ask, and no link to the back-catalog. Significant missed opportunity for list growth and engagement signals.</p>
+    </div>
+    <div class="audit-card">
+      <div class="audit-card-top">
+        <span class="audit-cat">Send Consistency</span>
+        <span class="audit-score score-mid">68/100</span>
+      </div>
+      <p>7 of 8 issues sent on Thursday as expected. Issue #14 went out on a Saturday with no explanation. Send times varied by up to 3 hours across issues. Readers notice cadence — inconsistency erodes trust over time even when the content is good.</p>
+    </div>
+    <div class="audit-card">
+      <div class="audit-card-top">
+        <span class="audit-cat">Deliverability Signals</span>
+        <span class="audit-score score-mid">62/100</span>
+      </div>
+      <p>No unsubscribe spike detected. However, DKIM record is present but DMARC policy is not set — leaving the domain partially exposed. Preview text is missing on 6 of 8 issues, defaulting to the first line of body copy, which is not optimized for inbox preview.</p>
+    </div>
+  </div>
+
+  <p style="font-family:'Playfair Display',serif; font-size:1.05rem; color:var(--ink); margin-bottom:0.75rem;">Prioritized Recommendations</p>
+
+  <div class="audit-legend">
+    <span><span class="priority-dot dot-high" style="display:inline-block;"></span> High priority — fix within 1 issue</span>
+    <span><span class="priority-dot dot-mid" style="display:inline-block;"></span> Medium — implement this month</span>
+    <span><span class="priority-dot dot-low" style="display:inline-block;"></span> Low — good to have, not urgent</span>
+  </div>
+
+  <div>
+    <div class="audit-rec">
+      <div class="priority-dot dot-high"></div>
+      <div class="audit-rec-text">
+        <strong>Rewrite subject lines before every send using a specific + curiosity formula</strong>
+        <p>Replace vague subjects ("This week's roundup") with a specific claim or intriguing hook. Example: "The 2-hour rule that cut my decision fatigue in half" instead of "This week: decision-making." A/B test when list is large enough. Estimated impact: +5–8% open rate.</p>
+      </div>
+    </div>
+    <div class="audit-rec">
+      <div class="priority-dot dot-high"></div>
+      <div class="audit-rec-text">
+        <strong>Lock a repeatable issue template and apply from next send forward</strong>
+        <p>Proposed structure: Intro (100–150 words) → Main Piece (400–600 words) → Quick Links (3 bullets) → CTA (1 ask). Apply to every issue. Readers should be able to predict the shape before opening — that predictability builds habit.</p>
+      </div>
+    </div>
+    <div class="audit-rec">
+      <div class="priority-dot dot-high"></div>
+      <div class="audit-rec-text">
+        <strong>Add preview text to every issue — manually, not auto-populated</strong>
+        <p>6 of 8 issues defaulted to the opening line of the newsletter as the preview text. Set a deliberate preview that works with — but doesn't repeat — the subject line. One sentence, max 90 characters. This alone can lift open rates 2–4%.</p>
+      </div>
+    </div>
+    <div class="audit-rec">
+      <div class="priority-dot dot-mid"></div>
+      <div class="audit-rec-text">
+        <strong>Add a single CTA to every issue — in body, not just footer</strong>
+        <p>Doesn't need to be a hard sell. Options: "Reply and tell me if this resonates," "Forward to one founder who needs this," "Read our last issue here." CTAs drive engagement signals that improve deliverability and grow the list passively.</p>
+      </div>
+    </div>
+    <div class="audit-rec">
+      <div class="priority-dot dot-mid"></div>
+      <div class="audit-rec-text">
+        <strong>Set and enforce a DMARC policy on the sending domain</strong>
+        <p>Currently DKIM is configured but DMARC is missing. Adding a DMARC policy (starting with p=none for monitoring) protects sender reputation and is now a baseline requirement for high-volume senders at Gmail and Yahoo. Implementation takes under 20 minutes.</p>
+      </div>
+    </div>
+    <div class="audit-rec">
+      <div class="priority-dot dot-low"></div>
+      <div class="audit-rec-text">
+        <strong>Trim issues that exceed 900 words — or restructure as two-part sends</strong>
+        <p>Issues #14 and #16 both ran 1,400+ words. At that length, completion rates drop and the core insight gets buried. Either edit for tightness or split the topic across two issues — the second half becomes a natural reason to open next week.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<script>
+  function showTab(index) {
+    document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === index));
+    document.querySelectorAll('.tab-panel').forEach((p, i) => p.classList.toggle('active', i === index));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
